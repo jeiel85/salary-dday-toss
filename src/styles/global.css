@@ -56,12 +56,12 @@ button, input { font: inherit; }
   gap: 14px;
 }
 
-.input-form label {
+.field {
   display: grid;
   gap: 8px;
 }
 
-.input-form span {
+.field-label {
   color: #333d4b;
   font-size: 14px;
   font-weight: 700;
@@ -69,15 +69,41 @@ button, input { font: inherit; }
 
 .input-form input {
   width: 100%;
+  min-height: 48px;
   padding: 14px;
   border: 1px solid #d1d6db;
   border-radius: 16px;
   outline: none;
+  font-size: 16px;
 }
 
 .input-form input:focus {
   border-color: #3182f6;
   box-shadow: 0 0 0 3px rgba(49, 130, 246, 0.12);
+}
+
+.input-form input[aria-invalid="true"] {
+  border-color: #d92d20;
+}
+
+.field-hint,
+.field-error {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.field-hint { color: #6b7684; }
+.field-error { color: #d92d20; }
+
+.notice {
+  margin: 14px 0 0;
+  padding: 12px;
+  border-radius: 16px;
+  background: #fff9db;
+  color: #8a5a00;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
 .button {
@@ -95,16 +121,6 @@ button, input { font: inherit; }
   color: #1b64da;
 }
 
-.error-box {
-  padding: 12px;
-  border-radius: 16px;
-  background: #fff0f0;
-  color: #d92d20;
-  font-size: 14px;
-}
-
-.error-box p { margin: 4px 0; }
-
 .result-card { border-width: 2px; }
 .result-safe { border-color: #20c997; }
 .result-caution { border-color: #f59f00; }
@@ -112,6 +128,7 @@ button, input { font: inherit; }
 
 .result-top {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
@@ -130,7 +147,8 @@ button, input { font: inherit; }
 .daily-amount {
   display: block;
   margin-top: 8px;
-  font-size: 38px;
+  font-size: clamp(30px, 10vw, 38px);
+  overflow-wrap: anywhere;
   line-height: 1.2;
   letter-spacing: -0.05em;
 }
@@ -158,10 +176,21 @@ button, input { font: inherit; }
   font-size: 12px;
 }
 
+.result-grid div { min-width: 0; }
+
 .result-grid dd {
   margin: 4px 0 0;
   font-weight: 800;
+  overflow-wrap: anywhere;
 }
+
+.result-grid .result-sub {
+  color: #6b7684;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.amount-negative { color: #d92d20; }
 
 .ad-placeholder {
   margin-top: 14px;
