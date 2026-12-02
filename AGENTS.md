@@ -20,7 +20,7 @@ Changelog: CHANGELOG.md
 Task Document: docs/specs/TASKS.md
 Decision Log: docs/DECISIONS.md
 Version Files: package.json, CHANGELOG.md
-Build/Test Commands: npm run typecheck, npm run build
+Build/Test Commands: npm run typecheck, npm test, npm run build
 Release Trigger: tag push
 CI System: GitHub Actions
 Expected Assets: ZIP, dist/ static web build
@@ -758,6 +758,7 @@ gh release view vX.Y.Z
 
 ```bash
 npm run typecheck
+npm test
 npm run build
 ```
 

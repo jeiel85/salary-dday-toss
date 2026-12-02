@@ -13,10 +13,13 @@ type Props = {
 };
 
 export function SalaryResultCard({ result }: Props) {
+  const { nextPayday } = result;
+  const paydayLabel = `${nextPayday.monthIndex + 1}월 ${nextPayday.day}일`;
+
   return (
     <Card className={`result-card result-${result.status}`}>
       <div className="result-top">
-        <p className="eyebrow">오늘 사용 가능 금액</p>
+        <h2 className="eyebrow">오늘 사용 가능 금액</h2>
         <span className={`status-badge status-${result.status}`}>{statusLabel[result.status]}</span>
       </div>
 
@@ -26,11 +29,14 @@ export function SalaryResultCard({ result }: Props) {
       <dl className="result-grid">
         <div>
           <dt>월급일까지</dt>
-          <dd>{result.daysUntilPayday}일</dd>
+          <dd>{result.isPaydayToday ? "오늘이 월급날" : `${result.daysUntilPayday}일`}</dd>
+          <dd className="result-sub">{paydayLabel}</dd>
         </div>
         <div>
           <dt>남은 사용 가능 금액</dt>
-          <dd>{formatKRW(result.remainingBudget)}</dd>
+          <dd className={result.remainingBudget < 0 ? "amount-negative" : undefined}>
+            {formatKRW(result.remainingBudget)}
+          </dd>
         </div>
       </dl>
     </Card>
