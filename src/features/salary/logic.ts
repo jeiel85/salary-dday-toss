@@ -71,9 +71,16 @@ export function getStatusMessage(status: BudgetStatus): string {
   return "오늘부터 지출을 줄이는 게 좋아요.";
 }
 
-function getResultMessage(status: BudgetStatus, remainingBudget: number): string {
+function getResultMessage(status: BudgetStatus, input: SalaryBudgetInput, remainingBudget: number): string {
   if (remainingBudget < 0) {
-    return `예산보다 ${formatKRW(-remainingBudget)} 더 썼어요. ${getStatusMessage(status)}`;
+    // 이미 쓴 금액만으로 예산을 넘었을 때만 "더 썼어요"라고 안내하고,
+    // 예정 고정지출 때문에 모자라는 경우는 부족액으로 안내한다.
+    const overspent = input.spentAmount - input.monthlyBudget;
+    const reason =
+      overspent > 0
+        ? `예산보다 ${formatKRW(overspent)} 더 썼어요.`
+        : `예정 고정지출까지 포함하면 ${formatKRW(-remainingBudget)}이 부족해요.`;
+    return `${reason} ${getStatusMessage(status)}`;
   }
   if (remainingBudget === 0) {
     return `남은 사용 가능 금액이 없어요. ${getStatusMessage(status)}`;
@@ -96,7 +103,7 @@ export function calculateSalaryBudget(input: SalaryBudgetInput, now = new Date()
     remainingBudget,
     dailyAvailableAmount,
     status,
-    message: getResultMessage(status, remainingBudget)
+    message: getResultMessage(status, input, remainingBudget)
   };
 }
 

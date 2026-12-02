@@ -45,13 +45,13 @@
   - src/features/salary/SalaryInputForm.tsx: 필드별 오류 표시, 첫 오류 필드 포커스, `aria-invalid`/`aria-describedby`, 입력 힌트
   - src/features/salary/SalaryResultCard.tsx: "오늘이 월급날", 다음 월급일 날짜, 음수 남은 금액 표시
   - src/styles/global.css: 필드 오류/힌트/안내 스타일, 큰 금액 줄바꿈, 입력창 최소 높이
-  - src/**/*.test.ts: Vitest 단위 테스트 44개
+  - src/**/*.test.ts: Vitest 단위 테스트 46개
   - package.json, package-lock.json: `vitest` devDependency, `test` 스크립트
   - .github/workflows/ci.yml: Test 단계 추가
   - docs/specs/TECH_SPEC.md, docs/specs/TASKS.md, docs/specs/QA_CHECKLIST.md, docs/DECISIONS.md, README.md, AGENTS.md: 검증 결과와 결정 기록
 - 수정한 결함:
   - 기기 시간대가 KST가 아니면 D-Day가 하루 어긋남 → KST 달력 날짜 기준으로 계산
-  - 남은 금액이 음수여도 "₩0"으로 표시되어 초과 지출이 보이지 않음 → "-50,000원"과 초과 금액 안내
+  - 남은 금액이 음수여도 "₩0"으로 표시되어 초과 지출이 보이지 않음 → "-50,000원" 표시. 이미 쓴 금액이 예산을 넘은 경우만 "예산보다 N원 더 썼어요", 예정 고정지출 때문에 모자라는 경우는 "예정 고정지출까지 포함하면 N원이 부족해요"로 구분(PR 리뷰 반영)
   - "1e5", "0x10", 소수 금액이 통과됨, 상한 없음 → 숫자·쉼표·"원"만 허용, 원 단위 정수, 10억 원 상한
   - 잘못된 입력도 저장되어 새로고침 후 입력칸에 "null"/"0"이 보일 수 있음 → 계산 성공 시에만 저장, 불러올 때 필드 단위 정제
   - LocalStorage 접근 차단·용량 초과 시 앱 전체가 멈춤 → 예외 처리, 저장 실패 안내
@@ -59,7 +59,7 @@
   - 오류가 폼 하단에 모여 어느 칸이 틀렸는지 알기 어려움 → 필드별 메시지와 포커스 이동
 - 검증:
   - `npm run typecheck` 성공
-  - `npm test` 44개 통과 (TZ=Asia/Seoul, America/Los_Angeles, Pacific/Kiritimati)
+  - `npm test` 46개 통과 (TZ=Asia/Seoul, America/Los_Angeles, Pacific/Kiritimati)
   - `npm run build` 성공
   - Playwright(Chromium) 360/375/430/1280px에서 QA 체크리스트 32개 시나리오 통과, 가로 스크롤 없음, 입력·버튼 높이 44px 이상
 - 결과: 성공 (PR로 반영, CI 결과는 PR에서 확인)

@@ -129,6 +129,20 @@ describe("calculateSalaryBudget", () => {
     expect(result.message).toContain("50,000원 더 썼어요");
   });
 
+  it("예정 고정지출 때문에 모자라면 초과 지출이 아니라 부족액으로 안내한다", () => {
+    const result = calculateSalaryBudget(input({ monthlyBudget: 100_000, spentAmount: 0, fixedUpcomingAmount: 150_000 }), now);
+    expect(result.remainingBudget).toBe(-50_000);
+    expect(result.status).toBe("danger");
+    expect(result.message).toContain("예정 고정지출까지 포함하면 50,000원이 부족해요");
+    expect(result.message).not.toContain("더 썼어요");
+  });
+
+  it("이미 쓴 금액이 예산을 넘으면 실제 초과 금액만 안내한다", () => {
+    const result = calculateSalaryBudget(input({ monthlyBudget: 100_000, spentAmount: 120_000, fixedUpcomingAmount: 30_000 }), now);
+    expect(result.remainingBudget).toBe(-50_000);
+    expect(result.message).toContain("예산보다 20,000원 더 썼어요");
+  });
+
   it("남은 금액이 정확히 0원이면 위험 상태다", () => {
     const result = calculateSalaryBudget(input({ monthlyBudget: 100_000, spentAmount: 100_000 }), now);
     expect(result.dailyAvailableAmount).toBe(0);
